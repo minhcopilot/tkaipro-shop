@@ -3,7 +3,6 @@ import { ExchangeRateProvider } from "~/ui/components/exchange-rate-provider";
 import type { Metadata } from "next";
 
 import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
-import { Anonymous_Pro, Audiowide, Roboto } from "next/font/google";
 import Script from "next/script";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
@@ -18,6 +17,13 @@ import { ourFileRouter } from "~/app/api/uploadthing/core";
 import { CartProvider } from "~/lib/hooks/use-cart";
 import { isRequestIpBanned } from "~/lib/security/ban-guard";
 import { isPathnameTakenDown } from "~/lib/takedown";
+import "@fontsource/anonymous-pro/400.css";
+import "@fontsource/anonymous-pro/700.css";
+import "@fontsource/audiowide/400.css";
+import "@fontsource/roboto/300.css";
+import "@fontsource/roboto/400.css";
+import "@fontsource/roboto/500.css";
+import "@fontsource/roboto/700.css";
 import "~/css/globals.css";
 import { Footer } from "~/ui/components/footer";
 import { HeaderWrapper } from "~/ui/components/header/header-wrapper";
@@ -29,30 +35,6 @@ import { CookieConsentBanner } from "~/ui/components/cookie-consent-banner";
 import { AnalyticsLoader } from "~/ui/components/analytics-loader";
 import { FingerprintTracker } from "~/ui/components/security/fingerprint-tracker";
 import { Toaster } from "~/ui/primitives/sonner";
-
-const roboto = Roboto({
-  subsets: ["latin"],
-  variable: "--font-roboto",
-  display: "swap",
-  preload: true,
-  weight: ["300", "400", "500", "700"],
-});
-
-const audiowide = Audiowide({
-  subsets: ["latin"],
-  variable: "--font-audiowide",
-  display: "swap",
-  preload: true,
-  weight: "400",
-});
-
-const anonymousPro = Anonymous_Pro({
-  subsets: ["latin"],
-  variable: "--font-anonymous-pro",
-  display: "swap",
-  preload: true,
-  weight: ["400", "700"],
-});
 
 export async function generateMetadata({
   params,
@@ -217,9 +199,6 @@ export default async function RootLayout({
         <body
           suppressHydrationWarning
           className={`
-            ${roboto.variable}
-            ${audiowide.variable}
-            ${anonymousPro.variable}
             min-h-screen bg-neutral-950 text-neutral-100 antialiased
             flex items-center justify-center
           `}
@@ -250,9 +229,6 @@ export default async function RootLayout({
         <body
           suppressHydrationWarning
           className={`
-            ${roboto.variable}
-            ${audiowide.variable}
-            ${anonymousPro.variable}
             min-h-screen bg-white text-neutral-900 antialiased
             dark:bg-neutral-950 dark:text-neutral-100
           `}
@@ -309,9 +285,6 @@ export default async function RootLayout({
       <body
         suppressHydrationWarning
         className={`
-          ${roboto.variable}
-          ${audiowide.variable}
-          ${anonymousPro.variable}
           min-h-screen bg-background text-foreground antialiased
           selection:bg-primary/15
         `}

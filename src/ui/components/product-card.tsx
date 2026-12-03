@@ -188,7 +188,10 @@ export function ProductCard({
                 alt={product.name}
                 className="object-cover"
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                fetchPriority="low"
+                loading="lazy"
+                quality={60}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
                 src={product.image}
               />
             )}

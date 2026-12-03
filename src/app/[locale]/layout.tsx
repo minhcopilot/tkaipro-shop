@@ -239,37 +239,71 @@ export default async function RootLayout({
     );
   }
 
-  // Providing all messages to the client side is the easiest way to get
-  // started. Pass `locale` explicitly so this works even when middleware
-  // bypassed next-intl (e.g. for takedown URLs that need x-pathname header).
+  // Only client-rendered namespaces need to cross the server/client boundary.
+  // Keeping server-only page copy out of the provider substantially reduces
+  // the initial RSC/HTML payload while preserving translations for client UI.
   const messages = await getMessages({ locale });
+  const clientMessageNamespaces = [
+    "AboutPage",
+    "AccountCode",
+    "ActivationWarning",
+    "Auth",
+    "Cart",
+    "ChatWidget",
+    "Checkout",
+    "Community",
+    "CookieConsent",
+    "DashboardOrders",
+    "DashboardProfile",
+    "DashboardSettings",
+    "DisclaimerBanner",
+    "FAQ",
+    "FeaturedProducts",
+    "Footer",
+    "Header",
+    "HeaderUser",
+    "HomePage",
+    "IntroPage",
+    "LegalNoticePopup",
+    "LiveOrderToast",
+    "PaymentResult",
+    "Pricing",
+    "ProductCard",
+    "ProductDetail",
+    "ProductPage",
+    "ProductReviews",
+    "ProductsPage",
+    "ProofGallery",
+    "RecentPurchases",
+    "SocialShare",
+    "TrustSocialProof",
+    "UserOrderDetails",
+    "Wallet",
+    "WarningMarquee",
+  ];
+  const clientMessages = Object.fromEntries(
+    clientMessageNamespaces
+      .filter((namespace) => namespace in messages)
+      .map((namespace) => [namespace, messages[namespace]]),
+  );
 
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
         {/* preconnect to external resources for faster loading */}
-        <link rel="preconnect" href="https://img.youtube.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://img.youtube.com" />
         <link rel="preconnect" href="https://46t4h475b1.ufs.sh" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://46t4h475b1.ufs.sh" />
         <link rel="dns-prefetch" href="https://www.clarity.ms" />
         <link rel="dns-prefetch" href="https://img.vietqr.io" />
-        {/* preload LCP image - YouTube thumbnail */}
-        <link 
-          rel="preload" 
-          as="image" 
-          href="https://img.youtube.com/vi/eltfkitJsTc/maxresdefault.jpg"
-          fetchPriority="high"
-        />
         {/* Google Ads Conversion Tracking */}
         <Script
           id="google-ads"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src="https://www.googletagmanager.com/gtag/js?id=AW-17841867231"
         />
         <Script
           id="google-ads-config"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -289,7 +323,7 @@ export default async function RootLayout({
           selection:bg-primary/15
         `}
       >
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <ThemeProvider
             attribute="class"
             defaultTheme="light"

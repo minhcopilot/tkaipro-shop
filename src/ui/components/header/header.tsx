@@ -93,7 +93,7 @@ export function Header({ showAuth = true }: HeaderProps) {
                 className="h-8 w-8 shrink-0 rounded-md"
                 height={32}
                 priority
-                src="/tkaipro-mark-v2.png"
+                src="/favicon-32x32-v2.png"
                 width={32}
               />
               <span className="font-display text-xl font-bold tracking-tight text-foreground">
@@ -210,6 +210,7 @@ export function Header({ showAuth = true }: HeaderProps) {
             {!isDashboard && <ThemeToggle />}
 
             <Button
+              aria-label={mobileMenuOpen ? "Đóng menu điều hướng" : "Mở menu điều hướng"}
               className="md:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               size="icon"
